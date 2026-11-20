@@ -10,7 +10,7 @@
 | Date | Status | Author | Reviewer | Change | Commit |
 | --- | --- | --- | --- | --- | --- |
 | 2026-11-20 | Accepted | Jens Tirsvad Nielsen | Stand-in for S01 | Review record; mode autonomous, not independent | [b16d708] |
-| 2026-11-20 | Accepted | Jens Tirsvad Nielsen | S01 | Closed criterion 14 and the language check on S01's confirmation; verdict Go | pending |
+| 2026-11-20 | Accepted | Jens Tirsvad Nielsen | S01 | Closed criterion 14 and the language check on S01's confirmation; verdict Go | [413f7a1] |
 
 ---
 
@@ -60,3 +60,4 @@ Go: criterion 14 passed on S01's check of the published wiki, and S01 accepted t
 [MIL-006]: ../../milestones/mil-006-step-4-trainer.md
 [QC-WIKI-001]: ../../../framework/qc/artifacts/qc-wiki.md
 [b16d708]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/086-assignment-typing-speed-test/commit/b16d708dc8181794e36d570d7ad057b0b63e8461
+[413f7a1]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/086-assignment-typing-speed-test/commit/413f7a180f06a58abeefa481ab8626a2c9ffa854
