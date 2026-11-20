@@ -2,12 +2,14 @@
 
 - [Home](Home)
 - [Setup](Setup)
-- [Step 1](Step-1-Window-And-Text)
-- [Step 2](Step-2-Timer-And-Typing)
-- [Step 3](Step-3-Result)
+- [Step 1: window and sample text](Step-1-Window-And-Text)
+- [Step 2: timer and typing](Step-2-Timer-And-Typing)
+- [Step 3: result and restart](Step-3-Result)
+- [Step 4: the trainer](Step-4-Trainer)
+- [Reflection](Reflection)
 
 **Languages**
 
-- English: [Home](Home), [Step 1](Step-1-Window-And-Text), [Step 2](Step-2-Timer-And-Typing), [Step 3](Step-3-Result)
-- Dansk: [Hjem](Home-da), [Trin 1](Step-1-Window-And-Text-da), [Trin 2](Step-2-Timer-And-Typing-da), [Trin 3](Step-3-Result-da)
-- Bahasa Malaysia: [Utama](Home-ms), [Langkah 1](Step-1-Window-And-Text-ms), [Langkah 2](Step-2-Timer-And-Typing-ms), [Langkah 3](Step-3-Result-ms)
+- English: [Home](Home)
+- Dansk: [Hjem](Home-da)
+- Bahasa Malaysia: [Utama](Home-ms)

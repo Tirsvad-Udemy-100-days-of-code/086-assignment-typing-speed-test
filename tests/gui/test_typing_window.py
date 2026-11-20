@@ -7,10 +7,12 @@ The clock is a fake, so the test never waits for real time.
 """
 
 import tkinter
+from pathlib import Path
 
 import pytest
 
 from tests.fake_clock import FakeClock
+from tests.gui.helpers import choose_text
 from tests.gui.screenshot import take_screenshot
 from typing_speed_test.constants import TEST_DURATION_SECONDS, TIMER_INTERVAL_MS
 from typing_speed_test.infrastructure.built_in_texts import BUILT_IN_TEXTS
@@ -43,11 +45,14 @@ def type_into(root: tkinter.Tk, entry: tkinter.Entry, text: str) -> None:
     root.update()
 
 
-def test_typing_with_a_mistake_and_finishing_write_screenshots() -> None:
+def test_typing_with_a_mistake_and_finishing_write_screenshots(
+    tmp_path: Path,
+) -> None:
     clock = FakeClock(now=1000.0)
-    view = CompositionRoot().build(clock)
+    view = CompositionRoot().build(clock, tmp_path / "scores.json")
     root = view.open_window()
     try:
+        choose_text(root, 0)
         entry = find_widget(root, tkinter.Entry)
         assert isinstance(entry, tkinter.Entry)
         text = typed_with_one_mistake()

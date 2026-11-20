@@ -7,6 +7,7 @@ The clock is a fake, so the test never waits for real time.
 """
 
 import tkinter
+from pathlib import Path
 
 import pytest
 
@@ -45,9 +46,11 @@ def shown_sample(root: tkinter.Tk) -> str:
     return str(sample.get("1.0", "end-1c"))
 
 
-def test_finishing_shows_the_result_and_restart_resets_the_window() -> None:
+def test_finishing_shows_the_result_and_restart_resets_the_window(
+    tmp_path: Path,
+) -> None:
     clock = FakeClock(now=1000.0)
-    view = CompositionRoot().build(clock)
+    view = CompositionRoot().build(clock, tmp_path / "scores.json")
     root = view.open_window()
     try:
         entry = next(c for c in root.winfo_children() if isinstance(c, tkinter.Entry))
