@@ -9,7 +9,7 @@
 ## Version History
 | Date | Status | Author | Reviewer | Change | Commit |
 | --- | --- | --- | --- | --- | --- |
-| 2026-11-20 | Accepted | Jens Tirsvad Nielsen | Stand-in for S01 | Review record; mode autonomous, not independent | pending |
+| 2026-11-20 | Accepted | Jens Tirsvad Nielsen | Stand-in for S01 | Review record; mode autonomous, not independent | [fcb6c43] |
 
 ---
 
@@ -59,3 +59,4 @@ Go — every Mandatory criterion passes; no action items
 
 [MIL-005]: ../../milestones/mil-005-step-3-result.md
 [QC-PY-001]: ../../../framework/qc/code/qc-programming-python.md
+[fcb6c43]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/086-assignment-typing-speed-test/commit/fcb6c4319f7e07a55925d8d1fb884b81d08d1965
