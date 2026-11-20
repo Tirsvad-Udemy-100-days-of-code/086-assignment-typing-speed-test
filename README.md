@@ -122,6 +122,16 @@ The time starts with the first character. Right characters turn green, wrong one
 
 Wiki: [Step 2][step-2].
 
+### 🪟 Step 3: result and restart
+
+When the test ends the window shows words per minute, accuracy and the number of right and wrong characters. A word is five characters, spaces included: 300 right characters in 60 seconds are 60 words per minute. The Restart button starts again.
+
+![The result of a finished test](docs/screenshots/step-3-result.png)
+
+![After the restart](docs/screenshots/step-3-restart.png)
+
+Wiki: [Step 3][step-3].
+
 ## 📄 License
 
 GNU Affero General Public License, version 3. See the [LICENSE][license] file.
@@ -156,6 +166,7 @@ The documents a newcomer needs, in reading order.
 [tkinter]: https://docs.python.org/3/library/tkinter.html
 [web-version]: https://typing-speed-test.aoeu.eu/
 [license]: ./LICENSE
+[step-3]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/086-assignment-typing-speed-test/wiki/Step-3-Result
 [step-2]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/086-assignment-typing-speed-test/wiki/Step-2-Timer-And-Typing
 [step-1]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/086-assignment-typing-speed-test/wiki/Step-1-Window-And-Text
 [BC-001]: ./docs/business-case.md

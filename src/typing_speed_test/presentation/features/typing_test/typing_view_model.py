@@ -4,16 +4,19 @@
 
 import math
 
+from typing_speed_test.application.errors import NoActiveTestError
 from typing_speed_test.application.ports.clock import Clock
 from typing_speed_test.application.use_cases.record_input import RecordInput
 from typing_speed_test.application.use_cases.start_test import StartTest
 from typing_speed_test.constants import (
+    RESULT_TEMPLATE,
     STATUS_FINISHED_TEXT,
     STATUS_READY_TEMPLATE,
     STATUS_RUNNING_TEMPLATE,
 )
 from typing_speed_test.domain.enums import CharacterMark, TestState
 from typing_speed_test.domain.sample_text import SampleText
+from typing_speed_test.domain.typing_result import TypingResult
 from typing_speed_test.domain.typing_test import TypingTest
 
 
@@ -45,6 +48,16 @@ class TypingViewModel:
         """
         self._test = self._start_test_use_case.start_test(sample_text)
         return self._test
+
+    def restart(self) -> TypingTest:
+        """@brief Start a new test with a new random text, from any state.
+
+        The new test is ready: the input is empty, the feedback and the time
+        are reset and the input is not locked.
+
+        @return The new test.
+        """
+        return self.start_test(None)
 
     def type_text(self, typed_text: str) -> TypingTest:
         """@brief Pass the typed text on and keep the changed test.
@@ -115,3 +128,50 @@ class TypingViewModel:
             seconds = math.ceil(self.remaining_seconds())
             return STATUS_RUNNING_TEMPLATE.format(seconds=seconds)
         return STATUS_FINISHED_TEXT
+
+    def has_result(self) -> bool:
+        """@brief Tell whether a result can be shown.
+
+        @return True when the test is finished.
+        """
+        return self.is_locked()
+
+    def calculate_wpm(self) -> float:
+        """@brief Give the words per minute of the finished test.
+
+        @return The words per minute.
+        @throws NoActiveTestError When no test was started.
+        @throws TestNotFinishedError When the test is not finished.
+        """
+        return self._result().words_per_minute()
+
+    def calculate_accuracy(self) -> float:
+        """@brief Give the accuracy of the finished test.
+
+        @return The accuracy in percent.
+        @throws NoActiveTestError When no test was started.
+        @throws TestNotFinishedError When the test is not finished.
+        """
+        return self._result().accuracy_percent()
+
+    def result_text(self) -> str:
+        """@brief Give the result line shown when the test has ended.
+
+        @return The words per minute, the accuracy and the correct and wrong
+            counts, or an empty string while the test is not finished.
+        """
+        if not self.has_result():
+            return ""
+        result = self._result()
+        return RESULT_TEMPLATE.format(
+            words_per_minute=result.words_per_minute(),
+            accuracy_percent=result.accuracy_percent(),
+            correct=result.correct_characters,
+            wrong=result.wrong_characters,
+        )
+
+    def _result(self) -> TypingResult:
+        """@brief Take the result from the current test."""
+        if self._test is None:
+            raise NoActiveTestError("Start a test first.")
+        return self._test.result()

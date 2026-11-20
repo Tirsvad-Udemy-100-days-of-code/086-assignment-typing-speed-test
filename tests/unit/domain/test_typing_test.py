@@ -2,8 +2,12 @@
 @brief Tests of TypingTest.
 """
 
+import pytest
+
 from typing_speed_test.domain.enums import CharacterMark, TestState
+from typing_speed_test.domain.errors import TestNotFinishedError
 from typing_speed_test.domain.sample_text import SampleText
+from typing_speed_test.domain.typing_result import TypingResult
 from typing_speed_test.domain.typing_test import TypingTest
 
 SAMPLE = SampleText("abc")
@@ -175,3 +179,23 @@ def test_remaining_counts_down_while_running() -> None:
 
 def test_remaining_is_never_negative() -> None:
     assert running_test().remaining_seconds(START + 90) == 0
+
+
+def test_result_is_refused_before_the_first_key() -> None:
+    with pytest.raises(TestNotFinishedError):
+        ready_test().result()
+
+
+def test_result_is_refused_while_running() -> None:
+    with pytest.raises(TestNotFinishedError):
+        running_test().result()
+
+
+def test_result_of_a_completed_text_counts_and_uses_the_real_time() -> None:
+    result = running_test("a").with_typed_text("axc", START + 12).result()
+    assert result == TypingResult(2, 1, 12.0)
+
+
+def test_result_of_a_timed_out_test_uses_the_full_duration() -> None:
+    result = running_test("ab").check_time(START + 75).result()
+    assert result == TypingResult(2, 0, 60.0)

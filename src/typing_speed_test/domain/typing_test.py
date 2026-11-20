@@ -5,7 +5,9 @@
 from dataclasses import dataclass, replace
 
 from typing_speed_test.domain.enums import CharacterMark, TestState
+from typing_speed_test.domain.errors import TestNotFinishedError
 from typing_speed_test.domain.sample_text import SampleText
+from typing_speed_test.domain.typing_result import TypingResult
 
 
 @dataclass(frozen=True, slots=True)
@@ -112,6 +114,20 @@ class TypingTest:
         if self.state() is TestState.RUNNING and self._time_is_up(now):
             return self._finished_by_time()
         return self
+
+    def result(self) -> TypingResult:
+        """@brief Give the result of a finished test.
+
+        @return The correct and wrong counts and the seconds the test used.
+        @throws TestNotFinishedError When the test is not finished.
+        """
+        if self.finished_at is None:
+            raise TestNotFinishedError("The test is not finished yet.")
+        return TypingResult(
+            correct_characters=self.correct_characters(),
+            wrong_characters=self.wrong_characters(),
+            elapsed_seconds=self.elapsed_seconds(self.finished_at),
+        )
 
     def _mark_at(self, index: int, sample_character: str) -> CharacterMark:
         """@brief Mark one sample character against the typed text."""
