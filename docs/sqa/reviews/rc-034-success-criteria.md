@@ -9,7 +9,7 @@
 ## Version History
 | Date | Status | Author | Reviewer | Change | Commit |
 | --- | --- | --- | --- | --- | --- |
-| 2026-11-20 | Accepted | Jens Tirsvad Nielsen | Stand-in for S01 | Review record; mode autonomous, not independent | pending |
+| 2026-11-20 | Accepted | Jens Tirsvad Nielsen | Stand-in for S01 | Review record; mode autonomous, not independent | [4bdd9a8] |
 
 ---
 
@@ -47,3 +47,4 @@ Go-with-conditions: criterion 9 closes when this pull request is merged. The Dan
 ---
 
 [BC-001]: ../business-case.md
+[4bdd9a8]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/086-assignment-typing-speed-test/commit/4bdd9a8af959082f60eb66f66af91e20a8f383be
