@@ -10,6 +10,7 @@
 | Date | Status | Author | Reviewer | Change | Commit |
 | --- | --- | --- | --- | --- | --- |
 | 2026-11-20 | Accepted | Jens Tirsvad Nielsen | Stand-in for S01 | Review record; mode autonomous, not independent | [4bdd9a8] |
+| 2026-11-20 | Accepted | Jens Tirsvad Nielsen | S01 | Closed criterion 9 after the sixth merge; verdict Go | pending |
 
 ---
 
@@ -32,17 +33,17 @@
 | 6 | 18 wiki pages plus a Reflection page in each language | Pass | 21 pages: Home, Setup, four step pages and Reflection, each in en, da and ms |
 | 7 | 0 opengrep WARNING or ERROR findings before each push | Pass | `scripts/check.sh` ends with the opengrep scan clean for every gateway; the host workflow also passed on each pull request |
 | 8 | A repository description and at least five topics | Pass | Set in gateway 1 and read back from the host |
-| 9 | One merged pull request per milestone (six) | Pending | Five are merged (#55 to #59); the sixth is this pull request, merged after its checks |
+| 9 | One merged pull request per milestone (six) | Pass | Six are merged (#55 to #60), one per milestone; S01 was asked to confirm and confirmed the wiki and the language check on 2026-11-20 |
 
 ## Overall Verdict
 
-Go-with-conditions: criterion 9 closes when this pull request is merged. The Danish and Bahasa Malaysia wording still needs S01's check (RC-032).
+Go: criterion 9 passed after the sixth merge (#60), and S01 accepted the Danish and Bahasa Malaysia wording (RC-032).
 
 ## Action Items
 
 | Action | Owner | Due |
 | --- | --- | --- |
-| Confirm that six pull requests are merged | S01 | 2026-11-21 |
+| Confirm that six pull requests are merged: six merged, #55 to #60 | S01 | 2026-11-21 |
 
 ---
 
