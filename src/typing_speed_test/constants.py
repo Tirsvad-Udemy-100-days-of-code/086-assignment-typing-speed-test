@@ -16,6 +16,9 @@ CHARACTERS_PER_WORD: Final[int] = 5
 ## @brief Seconds in one minute, used to turn a duration into words per minute.
 SECONDS_PER_MINUTE: Final[int] = 60
 
+## @brief The value of a whole, used to express a share as a percentage.
+PERCENT_FULL: Final[int] = 100
+
 ## @brief Largest number of results the high score list keeps.
 MAX_HIGH_SCORES: Final[int] = 10
 
@@ -35,7 +38,7 @@ STATUS_READY_TEMPLATE: Final[str] = "{seconds} s - the time starts when you type
 WINDOW_WIDTH: Final[int] = 720
 
 ## @brief Height of the main window, in pixels.
-WINDOW_HEIGHT: Final[int] = 300
+WINDOW_HEIGHT: Final[int] = 400
 
 ## @brief Space around the widgets of the main window, in pixels.
 WINDOW_PADDING: Final[int] = 16
@@ -87,3 +90,21 @@ COLOR_PENDING_FOREGROUND: Final[str] = "#555555"
 
 ## @brief Background colour of the sample text box.
 COLOR_SAMPLE_BACKGROUND: Final[str] = "#f4f4f4"
+
+## @brief Result line; the words per minute, the accuracy and the two counts.
+RESULT_TEMPLATE: Final[str] = (
+    "{words_per_minute:.1f} WPM - accuracy {accuracy_percent:.1f} % - "
+    "{correct} correct, {wrong} wrong"
+)
+
+## @brief Label of the button that starts a new test.
+RESTART_BUTTON_TEXT: Final[str] = "Restart"
+
+## @brief Font of the result line, as family, size, weight.
+RESULT_FONT: Final[tuple[str, int, str]] = ("DejaVu Sans", 14, "bold")
+
+## @brief Name of the widget that shows the result.
+WIDGET_NAME_RESULT: Final[str] = "result"
+
+## @brief Name of the restart button.
+WIDGET_NAME_RESTART: Final[str] = "restart"
