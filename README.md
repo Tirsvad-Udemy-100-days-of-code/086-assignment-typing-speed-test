@@ -132,6 +132,20 @@ When the test ends the window shows words per minute, accuracy and the number of
 
 Wiki: [Step 3][step-3].
 
+### 🪟 Step 4: the trainer
+
+Six sample texts, a chooser until the first key, and a list of the ten best results that is kept in a file in your home folder between runs.
+
+![The chooser before a test starts](docs/screenshots/step-4-chooser.png)
+
+![A finished test with the high score list](docs/screenshots/step-4-scores.png)
+
+Wiki: [Step 4][step-4].
+
+### 💭 Reflection
+
+What was easy, what was hard and what the project taught is in the wiki: [Reflection][reflection].
+
 ## 📄 License
 
 GNU Affero General Public License, version 3. See the [LICENSE][license] file.
@@ -166,6 +180,8 @@ The documents a newcomer needs, in reading order.
 [tkinter]: https://docs.python.org/3/library/tkinter.html
 [web-version]: https://typing-speed-test.aoeu.eu/
 [license]: ./LICENSE
+[reflection]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/086-assignment-typing-speed-test/wiki/Reflection
+[step-4]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/086-assignment-typing-speed-test/wiki/Step-4-Trainer
 [step-3]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/086-assignment-typing-speed-test/wiki/Step-3-Result
 [step-2]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/086-assignment-typing-speed-test/wiki/Step-2-Timer-And-Typing
 [step-1]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/086-assignment-typing-speed-test/wiki/Step-1-Window-And-Text

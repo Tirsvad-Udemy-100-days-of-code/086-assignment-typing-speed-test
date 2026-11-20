@@ -11,6 +11,14 @@ from typing_speed_test.infrastructure.built_in_texts import BUILT_IN_TEXTS
 class BuiltInSampleTextSource:
     """@brief Implements the SampleTextSource port with the built-in texts."""
 
+    def __init__(self, rng: random.Random | None = None) -> None:
+        """@brief Build the source.
+
+        @param rng The random generator for the choice; a test passes a seeded
+            one to make the choice repeatable.
+        """
+        self._rng = rng if rng is not None else random.Random()  # noqa: S311
+
     def all_texts(self) -> tuple[SampleText, ...]:
         """@brief Give every built-in sample text.
 
@@ -23,5 +31,4 @@ class BuiltInSampleTextSource:
 
         @return A sample text.
         """
-        # Not a security use: the choice only varies the passage.
-        return random.choice(self.all_texts())  # noqa: S311
+        return self._rng.choice(self.all_texts())

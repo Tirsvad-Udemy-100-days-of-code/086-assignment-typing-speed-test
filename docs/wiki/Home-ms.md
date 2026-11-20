@@ -10,5 +10,7 @@ Aplikasi desktop kecil yang menguji kelajuan anda menaip: ia menunjukkan teks co
 | [Langkah 1: tetingkap dan teks contoh](Step-1-Window-And-Text-ms) | lihat apa yang dibina langkah 1 |
 | [Langkah 2: pemasa dan menaip](Step-2-Timer-And-Typing-ms) | lihat bagaimana pemasa dan maklum balas langsung berfungsi |
 | [Langkah 3: keputusan dan mula semula](Step-3-Result-ms) | lihat bagaimana keputusan dikira dan mula semula berfungsi |
+| [Langkah 4: pelatih](Step-4-Trainer-ms) | lihat pemilih teks dan skor tinggi |
+| [Refleksi](Reflection-ms) | baca apa yang dipelajari penulis |
 
 Halaman langkah ditambah apabila setiap langkah dibina. Kod sumber, fail README dan dokumen projek berada dalam repositori.
